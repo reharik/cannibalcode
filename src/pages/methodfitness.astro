@@ -1,7 +1,8 @@
 ---
-// import { Image } from 'astro:assets';
-// import screenshot from '../assets/work/methodfitness-screenshot.png';
-import Placeholder from '../components/Placeholder.astro';
+import { Image } from 'astro:assets';
+import calendar from '../assets/work/mf_cal_pixilated.png';
+import client from '../assets/work/mf_client_pixelized.png';
+import report from '../assets/work/mf_report_pixelized.png';
 import WorkPage from '../layouts/WorkPage.astro';
 ---
 
@@ -21,11 +22,29 @@ import WorkPage from '../layouts/WorkPage.astro';
 		the money, and the weekly reports come out of it.
 	</p>
 
-	<Placeholder
-		block
-		label="MethodFitness screenshot, names blurred"
-		path="src/assets/work/methodfitness-screenshot.png"
-	/>
+	<div class="shots">
+		<figure>
+			<Image
+				src={calendar}
+				alt="MethodFitness week calendar with the trainer list in the sidebar; sessions hidden"
+			/>
+			<figcaption>Calendar</figcaption>
+		</figure>
+		<figure>
+			<Image
+				src={client}
+				alt="A client record: contact details, per-client rates for hour, half-hour and pair sessions, and remaining session inventory"
+			/>
+			<figcaption>Client record</figcaption>
+		</figure>
+		<figure class="narrow">
+			<Image
+				src={report}
+				alt="Trainer Metric report for one month: each client's hour, half-hour and pair sessions, total hours, and hours per week"
+			/>
+			<figcaption>Trainer report</figcaption>
+		</figure>
+	</div>
 
 	<h2>How it's built</h2>
 	<ul>
@@ -37,3 +56,42 @@ import WorkPage from '../layouts/WorkPage.astro';
 		</li>
 	</ul>
 </WorkPage>
+
+<style>
+	/* Desktop screenshots: stacked, so the UI stays legible. */
+	.shots {
+		display: grid;
+		gap: 1.6rem;
+		margin-bottom: 1.6em;
+	}
+	.shots figure {
+		margin: 0;
+		min-width: 0;
+	}
+	/* The report is a portrait screenshot; never stretch it past its own width. */
+	.shots .narrow {
+		max-width: 758px;
+	}
+	/* Show only the top of the report (title, dates, first rows), a bit
+	   taller than the other shots, and fade out so it reads as continuing. */
+	.shots .narrow img {
+		aspect-ratio: 758 / 600;
+		object-fit: cover;
+		object-position: top;
+		-webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+		mask-image: linear-gradient(to bottom, #000 82%, transparent);
+	}
+	.shots img {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--rule);
+	}
+	.shots figcaption {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--muted);
+		margin-top: 0.4em;
+	}
+</style>

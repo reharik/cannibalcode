@@ -1,35 +1,49 @@
 ---
-// import { Image } from 'astro:assets';
-// import homerollCard from '../assets/work/homeroll-card.png';
-// import methodfitnessCard from '../assets/work/methodfitness-card.png';
-// import librariesCard from '../assets/work/libraries-card.png';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import homerollCard from '../assets/work/homeroll_landing.png';
+import methodfitnessCard from '../assets/work/mf_cal_pixilated.png';
+import librariesCard from '../assets/work/smartEnum_code_example.png';
 // import shopCard from '../assets/work/shop-card.png';
 import Placeholder from '../components/Placeholder.astro';
 import WorkPage from '../layouts/WorkPage.astro';
 
-// When an image exists: uncomment its import above, then replace the
-// card's <Placeholder block /> with <Image src={...} alt="..." />.
-const cards = [
+// When an image exists: uncomment its import above and add `image` + `alt`
+// to the card. Cards without an image show a placeholder.
+const cards: {
+	title: string;
+	blurb: string;
+	href: string;
+	imagePath: string;
+	image?: ImageMetadata;
+	alt?: string;
+}[] = [
 	{
 		title: 'Homeroll',
 		blurb:
 			'A private photo stream for my family, because group texts lose photos and nobody wants their aunts on a social feed. In production; built end to end in TypeScript.',
 		href: '/homeroll',
-		imagePath: 'src/assets/work/homeroll-card.png',
+		imagePath: 'src/assets/work/homeroll_landing.png',
+		image: homerollCard,
+		alt: 'Homeroll landing page: "Shared photos that stay private."',
 	},
 	{
 		title: 'MethodFitness',
 		blurb:
 			"Scheduling and payments for my brother's training studio. Fifteen years in production and still my test bed for anything new.",
 		href: '/methodfitness',
-		imagePath: 'src/assets/work/methodfitness-card.png',
+		imagePath: 'src/assets/work/mf_cal_pixilated.png',
+		image: methodfitnessCard,
+		alt: 'MethodFitness week calendar with the trainer list in the sidebar',
 	},
 	{
-		title: 'smart-enums & ioc-manifest',
+		title: 'smart-enum & ioc-manifest',
 		blurb:
 			'Two npm libraries that exist because I needed them: one place for every constant, and build-time dependency injection for TypeScript.',
 		href: '/libraries',
-		imagePath: 'src/assets/work/libraries-card.png',
+		imagePath: 'src/assets/work/smartEnum_code_example.png',
+		image: librariesCard,
+		alt: 'A smart-enum definition in TypeScript: a Priority enumeration whose members carry values and display strings',
 	},
 	{
 		title: 'The shop',
@@ -51,12 +65,9 @@ const cards = [
 			I take products from nothing to shipped. Twenty years of writing software, the last eight in
 			TypeScript.
 		</p>
-		<p class="links">
-			Austin, TX ·
-			<a href="mailto:harik.raif@gmail.com">email</a> ·
-			<a href="https://github.com/reharik">GitHub</a> ·
-			<a href="https://www.npmjs.com/~reharik">npm</a> ·
-			<a href="/blog">Writing</a>
+		<!-- Keep on one line: Astro drops the space after "·" at line breaks. -->
+		<p class="meta-row">
+			Austin, TX · <a href="mailto:harik.raif@gmail.com">email</a> · <a href="https://github.com/reharik" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/raifharik" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 		</p>
 	</header>
 
@@ -65,7 +76,11 @@ const cards = [
 			cards.map((card) => (
 				<li>
 					<a href={card.href}>
-						<Placeholder block label={`${card.title} card image`} path={card.imagePath} />
+						{card.image ? (
+							<Image src={card.image} alt={card.alt ?? ''} class="card-image" />
+						) : (
+							<Placeholder block label={`${card.title} card image`} path={card.imagePath} />
+						)}
 						<h2>{card.title}</h2>
 						<p>{card.blurb}</p>
 					</a>
@@ -82,14 +97,7 @@ const cards = [
 	.oneliner {
 		font-size: 1.2rem;
 	}
-	.links {
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		color: var(--muted);
-	}
 	.cards {
-		/* Wider than the prose measure; the scoped selector outranks global.css. */
-		max-width: var(--breakout);
 		list-style: none;
 		padding: 0;
 		margin-top: 0;
@@ -101,6 +109,19 @@ const cards = [
 		display: block;
 		text-decoration: none;
 		color: var(--ink);
+	}
+	/* Matches the placeholder's 16:10 box; crops from the top so the
+	   headline of a tall screenshot stays in view. */
+	.card-image {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		object-position: top;
+		border: 1px solid var(--rule);
+		margin-bottom: 0.88rem; /* same gap as the placeholder box */
 	}
 	.cards h2 {
 		font-size: 1.2rem;

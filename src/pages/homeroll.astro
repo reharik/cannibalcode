@@ -1,10 +1,9 @@
 ---
-// import { Image } from 'astro:assets';
-// import screenshot1 from '../assets/work/homeroll-screenshot-1.png';
-// import screenshot2 from '../assets/work/homeroll-screenshot-2.png';
-// import screenshot3 from '../assets/work/homeroll-screenshot-3.png';
-// import screenshot4 from '../assets/work/homeroll-screenshot-4.png';
-import Placeholder from '../components/Placeholder.astro';
+import { Image } from 'astro:assets';
+import petsMobile from '../assets/work/homeroll_pets_mobile.png';
+import sharingMobile from '../assets/work/homeroll_sharing_mobile.png';
+import singleshotMobile from '../assets/work/homeroll_singleshot_with_comment_mobile.png';
+import uploadMobile from '../assets/work/homeroll_upload_mobile2.png';
 import WorkPage from '../layouts/WorkPage.astro';
 ---
 
@@ -12,8 +11,10 @@ import WorkPage from '../layouts/WorkPage.astro';
 	title="Homeroll"
 	description="A private photo stream for my family. In production; built end to end in TypeScript."
 >
-	<h1>Homeroll — <a href="https://homeroll.app">homeroll.app</a></h1>
-	<p class="repo"><a href="https://github.com/reharik/photo-app">github.com/reharik/photo-app</a></p>
+	<div class="title-row">
+		<h1>Homeroll — <a href="https://homeroll.app" target="_blank" rel="noopener noreferrer">homeroll.app</a></h1>
+		<a class="repo" href="https://github.com/reharik/homeroll" target="_blank" rel="noopener noreferrer">github.com/reharik/homeroll</a>
+	</div>
 
 	<p>
 		My extended family is spread across every platform, and some are on none. So photos get shared
@@ -31,10 +32,31 @@ import WorkPage from '../layouts/WorkPage.astro';
 	</p>
 
 	<div class="shots">
-		<Placeholder block label="Homeroll screenshot 1" path="src/assets/work/homeroll-screenshot-1.png" />
-		<Placeholder block label="Homeroll screenshot 2" path="src/assets/work/homeroll-screenshot-2.png" />
-		<Placeholder block label="Homeroll screenshot 3" path="src/assets/work/homeroll-screenshot-3.png" />
-		<Placeholder block label="Homeroll screenshot 4 (optional)" path="src/assets/work/homeroll-screenshot-4.png" />
+		<figure>
+			<Image src={petsMobile} alt="The Family Pets album on a phone, a grid of photos" />
+			<figcaption>Album</figcaption>
+		</figure>
+		<figure>
+			<Image
+				src={sharingMobile}
+				alt="The Share album dialog on a phone: add people by email, current members, and an option to create a public link"
+			/>
+			<figcaption>Sharing</figcaption>
+		</figure>
+		<figure>
+			<Image
+				src={singleshotMobile}
+				alt="A single photo of a turned wooden bowl on a phone, with a heart reaction button and a comment reading “Nice bowl!”"
+			/>
+			<figcaption>A photo</figcaption>
+		</figure>
+		<figure>
+			<Image
+				src={uploadMobile}
+				alt="Upload progress on a phone: three photos, one done and two still processing"
+			/>
+			<figcaption>Upload pipeline</figcaption>
+		</figure>
 	</div>
 
 	<h2>How it's built</h2>
@@ -42,7 +64,7 @@ import WorkPage from '../layouts/WorkPage.astro';
 		<li>TypeScript end to end</li>
 		<li>Domain-driven design: domain events, repositories, async services</li>
 		<li>
-			Dependency injection via ioc-manifest and typed enums via smart-enums, both battle-tested here
+			Dependency injection via ioc-manifest and typed enums via smart-enum, both battle-tested here
 			before publishing
 		</li>
 		<li>React, Node, Postgres, S3; Nx monorepo, Vite, Playwright e2e</li>
@@ -58,13 +80,59 @@ import WorkPage from '../layouts/WorkPage.astro';
 </WorkPage>
 
 <style>
+	/* Repo link sits on the title's baseline; wraps under it on narrow screens. */
+	.title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 1.25rem;
+		margin-bottom: 0.5em;
+	}
+	.title-row h1 {
+		margin: 0;
+	}
 	.repo {
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 	}
+	/* Four across, then two, then one. Explicit breakpoints so it never
+	   lands on three. */
 	.shots {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		grid-template-columns: repeat(4, 1fr);
 		gap: 1rem;
+		margin-bottom: 1.6em;
+	}
+	@media (max-width: 42rem) {
+		.shots {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (max-width: 21rem) {
+		.shots {
+			grid-template-columns: 1fr;
+		}
+	}
+	.shots figure {
+		margin: 0;
+		min-width: 0;
+	}
+	/* The source screenshots are ~206px wide, so they're never stretched
+	   past that; the 600px height cap only matters for larger replacements. */
+	.shots img {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 206px;
+		height: auto;
+		max-height: 600px;
+		object-fit: contain;
+		border: 1px solid var(--rule);
+	}
+	.shots figcaption {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--muted);
+		margin-top: 0.4em;
 	}
 </style>

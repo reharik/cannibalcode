@@ -3,9 +3,8 @@ const today = new Date();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Raif Harik ·
-	<a href="https://github.com/reharik" target="_blank">GitHub</a> ·
-	<a href="/rss.xml">RSS</a>
+	<!-- One line: Astro drops the space after "·" at line breaks. -->
+	&copy; {today.getFullYear()} Raif Harik · <a href="https://github.com/reharik" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/rss.xml">RSS</a>
 </footer>
 <style>
 	footer {

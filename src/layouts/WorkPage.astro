@@ -20,6 +20,18 @@ const { title, description } = Astro.props;
 			article {
 				margin-top: 2.5rem;
 			}
+			/* Work pages drop the blog's narrow reading measure: everything
+			   (headings, body text, lists, image rows) shares one left edge and
+			   the wide breakout width. Outranks `.prose > :not(pre)` in global.css. */
+			.prose > :global(*) {
+				max-width: var(--breakout);
+			}
+			/* Small mono line: the links row on /work. */
+			.prose :global(.meta-row) {
+				font-family: var(--font-mono);
+				font-size: 0.8rem;
+				color: var(--muted);
+			}
 			.back {
 				font-family: var(--font-mono);
 				font-size: 0.8rem;
