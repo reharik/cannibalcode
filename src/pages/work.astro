@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import homerollCard from '../assets/work/homeroll_landing.png';
 import methodfitnessCard from '../assets/work/mf_cal_pixilated.png';
 import librariesCard from '../assets/work/smartEnum_code_example.png';
-// import shopCard from '../assets/work/shop-card.png';
+import shopCard from '../assets/work/texasMadronBowl.jpg';
 import Placeholder from '../components/Placeholder.astro';
 import WorkPage from '../layouts/WorkPage.astro';
 
@@ -17,6 +17,8 @@ const cards: {
 	imagePath: string;
 	image?: ImageMetadata;
 	alt?: string;
+	/** CSS object-position for the 16:10 crop; defaults to the top. */
+	position?: string;
 }[] = [
 	{
 		title: 'Homeroll',
@@ -50,7 +52,10 @@ const cards: {
 		blurb:
 			'I built my woodshop myself, slab up. Cabinetry, turning, and the occasional rig that lets a wooden vase hold live flowers.',
 		href: '/shop',
-		imagePath: 'src/assets/work/shop-card.png',
+		imagePath: 'src/assets/work/texasMadronBowl.jpg',
+		image: shopCard,
+		alt: 'A turned Texas madrone bowl with a natural, uneven rim',
+		position: 'center 67%',
 	},
 ];
 ---
@@ -77,7 +82,13 @@ const cards: {
 				<li>
 					<a href={card.href}>
 						{card.image ? (
-							<Image src={card.image} alt={card.alt ?? ''} class="card-image" />
+							<Image
+								src={card.image}
+								alt={card.alt ?? ''}
+								width={800}
+								class="card-image"
+								style={card.position && `object-position: ${card.position}`}
+							/>
 						) : (
 							<Placeholder block label={`${card.title} card image`} path={card.imagePath} />
 						)}

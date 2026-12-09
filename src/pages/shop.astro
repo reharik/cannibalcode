@@ -1,5 +1,36 @@
 ---
+import { Image } from 'astro:assets';
+import bladeGuard from '../assets/work/TSBladeGuard.jpg';
+import bottleCutter from '../assets/work/bottleCutter.jpg';
+import dustCollector from '../assets/work/dustCollector.jpg';
+import flowerStand from '../assets/work/flowerStand2.jpg';
+import rotisserie from '../assets/work/rotissarie.jpg';
 import WorkPage from '../layouts/WorkPage.astro';
+
+// Square tiles; `position` shifts the crop where the subject is off-center.
+const photos = [
+	{
+		src: rotisserie,
+		caption: 'Vase rotisserie',
+		alt: 'The rotisserie rig on a workbench: a threaded shaft in two pillow-block bearings, driven by a small motor, next to a turned wooden vase',
+	},
+	{
+		src: bottleCutter,
+		caption: 'Bottle cutter',
+		alt: 'A glass bottle clamped in a plywood jig under a cutting wheel, set over a water tray',
+	},
+	{
+		src: dustCollector,
+		caption: 'Dust collector',
+		alt: 'A wall-mounted dust collector: cyclone separator and canister filter on a plywood frame, draining into a steel drum',
+	},
+	{
+		src: bladeGuard,
+		caption: 'Table saw blade guard',
+		alt: 'An aluminum overhead blade guard with a brush skirt and dust hose, sitting on the table saw',
+		position: '70% center',
+	},
+];
 ---
 
 <WorkPage
@@ -8,13 +39,94 @@ import WorkPage from '../layouts/WorkPage.astro';
 >
 	<h1>The shop</h1>
 	<p>
-		I also build things that aren't software. I put up my woodshop myself, every stick of it, from the
+		I also build things that aren't software. I put up my woodshop myself, from the
 		slab up: framing, electrical, roof, no contractors except the concrete truck. In it I do cabinetry
-		and turning.
+		and turning and I build various tooling as well.
 	</p>
 	<!-- Link and its neighbors on one line: Astro drops spaces at line breaks next to tags. -->
 	<p>
-		Latest build: a rotisserie rig that slowly turns a vase while the epoxy inside cures, so a turned
-		wooden vase can hold live flowers. <a href="https://www.youtube.com/watch?v=uM2yoyK0Vic&t=84s" target="_blank" rel="noopener noreferrer">Watch it.</a> One more build is in progress.
+		Latest build: a glass bottle cutter and a rotisserie rig that slowly turns a vase while the epoxy inside cures, so a turned
+		wooden vase can hold live flowers. <a href="https://www.youtube.com/watch?v=uM2yoyK0Vic&t=84s" target="_blank" rel="noopener noreferrer">Watch it.</a>
 	</p>
+
+	<figure class="feature">
+		<Image
+			src={flowerStand}
+			alt="An Ipe plant stand with three curved legs holding a potted pink orchid"
+			width={700}
+		/>
+		<figcaption>Flower stand (Ipe)</figcaption>
+	</figure>
+
+	<div class="photos">
+		{
+			photos.map((photo) => (
+				<figure>
+					<Image
+						src={photo.src}
+						alt={photo.alt}
+						width={900}
+						style={photo.position && `object-position: ${photo.position}`}
+					/>
+					<figcaption>{photo.caption}</figcaption>
+				</figure>
+			))
+		}
+	</div>
 </WorkPage>
+
+<style>
+	/* Two per row, one on narrow screens. */
+	.photos {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1rem;
+		margin-bottom: 1.6em;
+	}
+	@media (max-width: 30rem) {
+		.photos {
+			grid-template-columns: 1fr;
+		}
+	}
+	/* Tall portrait above the grid: centered, uncropped, height-capped. */
+	.feature {
+		margin: 0 auto 1rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	.feature img {
+		display: block;
+		box-sizing: border-box;
+		max-width: 100%;
+		width: auto;
+		height: auto;
+		max-height: 600px;
+		border: 1px solid var(--rule);
+	}
+	.feature figcaption {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--muted);
+		margin-top: 0.4em;
+	}
+	.photos figure {
+		margin: 0;
+		min-width: 0;
+	}
+	.photos img {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border: 1px solid var(--rule);
+	}
+	.photos figcaption {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--muted);
+		margin-top: 0.4em;
+	}
+</style>
